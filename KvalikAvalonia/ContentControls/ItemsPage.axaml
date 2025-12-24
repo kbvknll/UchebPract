@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:local="using:KvalikAvalonia.Data"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="KvalikAvalonia.ItemsPage"
+			 x:DataType="local:Item">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="Auto"/>
+		</Grid.RowDefinitions>
+
+		<DataGrid IsReadOnly="True" DoubleTapped="DataGrid_DoubleTapped" Grid.Row="0" Name="DataGridItems" AutoGenerateColumns="False" ItemsSource="{Binding}">
+			<DataGrid.Columns>
+				<DataGridTextColumn Header="Название" Binding="{Binding Name}"/>
+				<DataGridTextColumn Header="Описание" Binding="{Binding Description}"/>
+				<DataGridTextColumn Header="Цена" Binding="{Binding Price}"/>
+
+				<DataGridTemplateColumn Header="Действия">
+					<DataGridTemplateColumn.CellTemplate>
+						<DataTemplate>
+							<Button Content="Добавить" Click="Button_Click_1" Tag="{Binding}"/>
+						</DataTemplate>
+					</DataGridTemplateColumn.CellTemplate>
+				</DataGridTemplateColumn>
+			</DataGrid.Columns>
+		</DataGrid>
+
+		<StackPanel Orientation="Horizontal" Grid.Row="2" x:Name="ButtonsPanel">
+			<Button Content="+" Click="AddButton_Click"/>
+			<Button Content="-" Click="RemoveButton_Click"/>
+		</StackPanel>
+	</Grid>
+</UserControl>

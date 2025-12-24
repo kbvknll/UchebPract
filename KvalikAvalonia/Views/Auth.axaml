@@ -1,0 +1,32 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="KvalikAvalonia.Auth"
+        Title="Auth">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="*"/>
+		</Grid.RowDefinitions>
+
+		<TextBlock Text="Авторизация" FontSize="25" FontWeight="Bold" HorizontalAlignment="Center" Grid.Row="1"/>
+
+		<StackPanel Grid.Row="2" Orientation="Vertical" HorizontalAlignment="Center">
+			<TextBlock Text="Имя пользователя"/>
+			<TextBox x:Name="tbUsername" Width="300"/>
+			<TextBlock Text="Пароль"/>
+			<TextBox x:Name="tbPassword"/>
+		</StackPanel>
+
+		<StackPanel Grid.Row="4" HorizontalAlignment="Center" Orientation="Horizontal">
+			<Button x:Name="btnAuth" Content="Войти" Click="AuthButton_Click" Width="160" HorizontalContentAlignment="Center"/>
+			<Button x:Name="btnReg" Content="Зарегистрироваться" Click="RegButton_Click_1"/>
+		</StackPanel>
+	</Grid>
+</Window>
